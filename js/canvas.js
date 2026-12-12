@@ -37,19 +37,30 @@
 
   function initNodes() {
     const area = width * height;
-    const count = Math.max(26, Math.min(68, Math.round(area / 22000)));
+    const target = Math.max(26, Math.min(68, Math.round(area / 22000)));
+    const aspect = width / Math.max(1, height);
+    const cols = Math.max(4, Math.round(Math.sqrt(target * aspect)));
+    const rows = Math.max(4, Math.round(target / cols));
+    const cellW = width / cols;
+    const cellH = height / rows;
     nodes = [];
-    for (let i = 0; i < count; i++) {
-      nodes.push({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 18,
-        vy: (Math.random() - 0.5) * 18,
-        r: 1.4 + Math.random() * 1.6,
-        phase: Math.random() * Math.PI * 2,
-        glow: 0,
-        crimson: Math.random() < 0.22,
-      });
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const ang = Math.random() * Math.PI * 2;
+        const speed = 7 + Math.random() * 11;
+        nodes.push({
+          x: (c + 0.14 + Math.random() * 0.72) * cellW,
+          y: (r + 0.14 + Math.random() * 0.72) * cellH,
+          vx: Math.cos(ang) * speed,
+          vy: Math.sin(ang) * speed,
+          ang,
+          speed,
+          turn: (Math.random() - 0.5) * 0.5,
+          r: 1.4 + Math.random() * 1.6,
+          glow: 0,
+          crimson: Math.random() < 0.22,
+        });
+      }
     }
     pulses = [];
   }
@@ -65,7 +76,7 @@
     if (isCalm()) renderFrame(0);
   }
 
-  function spawnPulse(fromIdx, crimson) {
+  function spawnPulse(fromIdx, crimson, hops) {
     if (pulses.length > 42) return;
     const a = nodes[fromIdx];
     if (!a) return;
@@ -92,7 +103,7 @@
         t: 0,
         speed: 0.75 + Math.random() * 0.9,
         crimson: crimson ?? (Math.random() < 0.24),
-        hops: 1 + (Math.random() < 0.45 ? 1 : 0),
+        hops: hops ?? (1 + (Math.random() < 0.45 ? 1 : 0)),
       });
     }
   }
@@ -165,16 +176,22 @@
 
     const linkDist = width < 640 ? 135 : 175;
     const linkDist2 = linkDist * linkDist;
+    const minDist = linkDist * 0.56;
+    const minDist2 = minDist * minDist;
     const ptrDist2 = 205 * 205;
 
-    // Update node motion
+    // Update node motion (independent wandering + gentle pairwise anti-clumping)
     if (dt > 0) {
       for (let i = 0; i < nodes.length; i++) {
         const n = nodes[i];
-        const flowX = Math.cos(n.y * 0.004 + clock * 0.35 + n.phase) * 7;
-        const flowY = Math.sin(n.x * 0.004 - clock * 0.3 + n.phase) * 7;
-        n.vx += (flowX - n.vx) * Math.min(1, dt * 1.2);
-        n.vy += (flowY - n.vy) * Math.min(1, dt * 1.2);
+        n.turn += (Math.random() - 0.5) * dt * 2.4;
+        n.turn = Math.max(-0.9, Math.min(0.9, n.turn * (1 - dt * 0.8)));
+        n.ang += n.turn * dt;
+        const targetVx = Math.cos(n.ang) * n.speed;
+        const targetVy = Math.sin(n.ang) * n.speed;
+        const blend = Math.min(1, dt * 1.4);
+        n.vx += (targetVx - n.vx) * blend;
+        n.vy += (targetVy - n.vy) * blend;
         n.x += n.vx * dt;
         n.y += n.vy * dt;
         n.glow = Math.max(0, n.glow - dt * 1.15);
@@ -190,7 +207,7 @@
       }
     }
 
-    // Draw sparse attention edges
+    // Draw sparse attention edges & apply soft repulsion so nodes never bunch up
     ctx.lineWidth = 0.85;
     for (let i = 0; i < nodes.length; i++) {
       const a = nodes[i];
@@ -199,6 +216,16 @@
         const dx = a.x - b.x;
         const dy = a.y - b.y;
         const d2 = dx * dx + dy * dy;
+        if (dt > 0 && d2 < minDist2 && d2 > 0.01) {
+          const d = Math.sqrt(d2);
+          const push = ((minDist - d) / minDist) * 28 * dt;
+          const nx = dx / d;
+          const ny = dy / d;
+          a.vx += nx * push;
+          a.vy += ny * push;
+          b.vx -= nx * push;
+          b.vy -= ny * push;
+        }
         if (d2 < linkDist2) {
           const factor = 1 - d2 / linkDist2;
           let boost = 0;
@@ -263,7 +290,7 @@
         if (dst) {
           dst.glow = 1;
           if (p.hops > 0) {
-            spawnPulse(p.b, p.crimson);
+            spawnPulse(p.b, p.crimson, p.hops - 1);
           }
         }
         pulses.splice(i, 1);
