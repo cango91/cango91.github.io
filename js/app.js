@@ -73,7 +73,7 @@
       c_cv_k: 'Resumé',
       c_cv_v: 'can-gologlu-resume-en.pdf',
       c_cv_s: 'Classic PDF format',
-      foot_l: '© 2026 Can Göloğlu — whispered into existence with 0 frameworks.',
+      foot_l: '© 2026 Can Göloğlu — 0 frameworks · conjured w/ Gemini & OpenCode.',
       foot_14: 'Why <14kB?',
       oracles: [
         'Diagnosis: acute React dependency bloat. Rx: 1 TCP round-trip of vanilla HTML.',
@@ -157,7 +157,7 @@
       c_cv_k: 'Özgeçmiş',
       c_cv_v: 'can-gologlu-resume-tr.pdf',
       c_cv_s: 'Klasik PDF formatı',
-      foot_l: '© 2026 Can Göloğlu — 0 framework ile fısıldanarak üretildi.',
+      foot_l: '© 2026 Can Göloğlu — 0 framework · Gemini & OpenCode ile fısıldandı.',
       foot_14: 'Neden <14kB?',
       oracles: [
         'Tanı: akut React bağımlılık şişkinliği. Reçete: 1 TCP turunda saf HTML.',
@@ -354,11 +354,11 @@
   $('#btn-copy')?.addEventListener('click', async () => {
     const btn = $('#btn-copy');
     try {
-      await navigator.clipboard.writeText('can.gologlu@gmail.com');
+      await navigator.clipboard.writeText('can@xn--glolu-jua30a.com');
       btn.textContent = I18N[lang].copied;
       setTimeout(() => { btn.textContent = I18N[lang].copy; }, 1800);
     } catch {
-      location.href = 'mailto:can.gologlu@gmail.com';
+      location.href = 'mailto:can@xn--glolu-jua30a.com';
     }
   });
 
