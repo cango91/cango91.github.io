@@ -137,7 +137,7 @@
       f_craft: 'Zanaat Dönemi',
       preview: 'Önizle',
       p_mlx: "Apple Silicon için Zig tabanlı mlx-serve'de diyalekt bazlı düşünme ayrımı ve atomik token-ID yönlendirmesi (AtomicStream).",
-      p_det: "Paylaşmadan önce URL'lerdeki takip çöplerini tek dokunuşla temizleyen Android uygulaması, çünkü kimseye 400 karakterlik link lazım değil. YZ destekli geliştirilip Google Play'de yayınlandı.",
+      p_det: "Paylaşmadan önce URL'lerdeki takip çöplerini tek dokunuşla temizleyen Android uygulaması. YZ destekli geliştirilip Google Play'de yayınlandı.",
       p_bay: 'İnsan hakları ihlallerini ve savaş suçlarını belgeleyen açık kaynak platform. OpenAI Whisper otomatik transkripsiyonu, OASv3.x API belgeleri, CI/CD ve log panosu geliştirdim.',
       p_fb: "Glob kalıplarıyla bir klasör ağacını tek metin paketinde toplayan hızlı Rust CLI aracı; LLM'e bağlam verirken yirmi kez kopyala-yapıştır yapmamak için.",
       p_vid: "Apple Silicon'a uygun PyTorch/Transformers arka ucu ve Gradio arayüzüyle yerel YouTube özetleyici; aslında üç maddelik olup 40 dakika süren videolar için.",
