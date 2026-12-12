@@ -1,1 +1,456 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"/><link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22><tspan dx=%22-5%22>👤</tspan></text></svg>"><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#000000"/><meta name="description" content="Dev portfolio of Can Göloğlu, full-stack engineer"/><meta name="keywords" content="portfolio, full-stack, can gologlu, göloğlu, gologlu, software engineer, medical doctor, healtech, healtech.dev, react, create-react-app"><meta name="google-site-verification" content="dAdhaw6T0kTAKcJjW8PIToutJQetWQeouC-8VgprYMk"/><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css"><link rel="apple-touch-icon" href="/logo192.png"/><link rel="manifest" href="/manifest.json"/><title aria-label="John Goeleaulu - Portfolio">Can Göloğlu - Portfolio</title><script defer="defer" src="/static/js/main.0f803a59.js"></script><link href="/static/css/main.63bb6984.css" rel="stylesheet"></head><body><noscript>You need to enable JavaScript to run this app.</noscript><div id="root"></div></body></html>
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070b0e">
+<meta name="description" content="Can Göloğlu — Machinegod Whisperer, Former Artisanal Developer, Medical Doctor. Agentic systems, local LLM inference, and <14kB web craft.">
+<meta name="google-site-verification" content="dAdhaw6T0kTAKcJjW8PIToutJQetWQeouC-8VgprYMk">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b0e'/%3E%3Ccircle cx='20' cy='22' r='4' fill='%2338e8d4'/%3E%3Ccircle cx='46' cy='18' r='3.5' fill='%23ff2e54'/%3E%3Ccircle cx='42' cy='46' r='4' fill='%2338e8d4'/%3E%3Cpath d='M20 22L46 18L42 46L20 22Z' fill='none' stroke='%2338e8d4' stroke-opacity='.55' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="logo192.png">
+<link rel="manifest" href="manifest.json">
+<title>Can Göloğlu — Machinegod Whisperer</title>
+<style>
+:root{--bg:#070b0e;--bg2:#0d151c;--surface:rgba(12,19,26,.78);--surface-hi:rgba(16,27,36,.9);--border:rgba(56,232,212,.17);--border-hi:rgba(56,232,212,.42);--text:#edf3f5;--muted:#8fa5af;--cyan:#38e8d4;--crimson:#ff2e54;--amber:#f5b942;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;--rad:14px;--max:1060px;--ease:cubic-bezier(.22,1,.36,1)}
+[data-theme="light"]{--bg:#f2f6f7;--bg2:#e6eef0;--surface:rgba(255,255,255,.84);--surface-hi:rgba(255,255,255,.96);--border:rgba(0,115,105,.18);--border-hi:rgba(0,115,105,.45);--text:#0b151a;--muted:#47606b;--cyan:#008577;--crimson:#d61f45;--amber:#b87800}
+[data-dyslexia="1"]{letter-spacing:.045em;word-spacing:.14em}
+[data-dyslexia="1"] p,[data-dyslexia="1"] li{line-height:1.85;max-width:64ch}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;min-height:100vh;overflow-x:clip;background:radial-gradient(900px 540px at 10% -5%,rgba(56,232,212,.11),transparent 60%),radial-gradient(760px 460px at 92% 15%,rgba(255,46,84,.09),transparent 62%),var(--bg)}
+[data-theme="light"] body{background:radial-gradient(900px 540px at 10% -5%,rgba(0,133,119,.09),transparent 60%),radial-gradient(760px 460px at 92% 15%,rgba(214,31,69,.07),transparent 62%),var(--bg)}
+#field{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.skip{position:absolute;left:-9999px;top:0;background:var(--cyan);color:#041012;padding:.6rem 1rem;font-weight:700;z-index:99}
+.skip:focus{left:1rem;top:1rem;border-radius:8px}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+.wrap{position:relative;z-index:1;max-width:var(--max);margin:0 auto;padding:0 clamp(1rem,3vw,2rem)}
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--border)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:.6rem;min-height:58px;flex-wrap:wrap;padding:.45rem 0}
+.brand{display:flex;align-items:center;gap:.5rem;font:700 .84rem/1 var(--mono);letter-spacing:.03em;color:var(--text)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:pulse 2.4s ease-in-out infinite;flex-shrink:0}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.82)}}
+.links{display:flex;gap:1.1rem;align-items:center;font:500 .84rem/1 var(--mono)}
+.links a{color:var(--muted)}
+.links a:hover,.links a[aria-current="true"]{color:var(--cyan);text-decoration:none}
+.ctrls{display:flex;gap:.35rem;align-items:center}
+.ico-btn,.chip,.btn{font:600 .78rem/1 var(--mono);border-radius:9px;cursor:pointer;transition:transform .16s var(--ease),border-color .16s,background .16s,color .16s}
+.ico-btn{background:var(--surface);color:var(--text);border:1px solid var(--border);padding:.42rem .58rem;min-height:34px}
+.ico-btn:hover,.ico-btn[aria-pressed="true"]{border-color:var(--cyan);color:var(--cyan)}
+.hero{padding:clamp(2.8rem,8.5vh,5.8rem) 0 clamp(2.2rem,5.5vh,3.8rem)}
+.eyebrow{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.45rem;max-width:100%;padding:.38rem .75rem;border-radius:999px;border:1px solid var(--border);background:var(--surface);font:600 .74rem/1.3 var(--mono);color:var(--cyan);margin-bottom:1.25rem}
+.eyebrow .red{color:var(--crimson)}
+h1{margin:0;font-size:clamp(2.45rem,6.5vw,4.8rem);line-height:1.02;letter-spacing:-.04em;font-weight:800}
+.role{margin:.7rem 0 0;font-size:clamp(1.02rem,2.3vw,1.42rem);font-weight:600;color:var(--muted);letter-spacing:-.015em}
+.role strong{color:var(--text);font-weight:700}
+.role .hl{background:linear-gradient(90deg,var(--cyan),var(--crimson));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{margin:1.3rem 0 1.85rem;max-width:64ch;font-size:clamp(.98rem,1.4vw,1.12rem);color:var(--muted)}
+.lead em{color:var(--text);font-style:normal;font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:.45rem;padding:.76rem 1.1rem;border:1px solid var(--border);background:var(--surface);color:var(--text);text-decoration:none}
+.btn:hover{border-color:var(--cyan);color:var(--cyan);text-decoration:none;transform:translateY(-1px)}
+.btn-p{background:var(--cyan);color:#041214;border-color:var(--cyan)}
+.btn-p:hover{background:color-mix(in srgb,var(--cyan) 86%,#fff);color:#041214}
+.btn-g{border-color:rgba(255,46,84,.35);color:var(--text)}
+.btn-g:hover{border-color:var(--crimson);color:var(--crimson)}
+.telem{margin-top:2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:.75rem}
+.stat{min-width:0;padding:.8rem 1rem;border-radius:var(--rad);background:var(--surface);border:1px solid var(--border);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.stat .k{display:block;font:600 .68rem/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.stat .v{display:block;margin-top:.35rem;font:700 .88rem/1.3 var(--mono);color:var(--text)}
+.bar{height:4px;border-radius:99px;background:rgba(128,160,170,.2);margin-top:.45rem;overflow:hidden}
+.bar>i{display:block;height:100%;width:66%;background:linear-gradient(90deg,var(--cyan),var(--crimson));border-radius:99px;transition:width .5s var(--ease)}
+section{padding:clamp(2.2rem,5.5vh,4.2rem) 0;scroll-margin-top:66px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-bottom:1.4rem;border-bottom:1px solid var(--border);padding-bottom:.65rem}
+.sec-h h2{margin:0;font-size:clamp(1.4rem,3vw,2.05rem);letter-spacing:-.03em}
+.sec-h span{font:600 .76rem/1.2 var(--mono);color:var(--cyan);text-transform:uppercase;letter-spacing:.08em}
+.grid-2{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:1.2rem;align-items:start}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.grid-2>*,.grid-3>*,.pgrid>*,.origin>*,.contact-grid>*{min-width:0}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--rad);padding:1.2rem;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:border-color .2s,transform .2s var(--ease)}
+.card:hover{border-color:var(--border-hi)}
+.card h3{margin:0 0 .45rem;font-size:1.06rem;letter-spacing:-.015em}
+.card p{margin:0;color:var(--muted);font-size:.94rem}
+.tag-row{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.85rem}
+.tag{font:600 .7rem/1 var(--mono);padding:.3rem .5rem;border-radius:6px;background:rgba(56,232,212,.09);border:1px solid rgba(56,232,212,.22);color:var(--cyan)}
+.tag.r{background:rgba(255,46,84,.1);border-color:rgba(255,46,84,.28);color:var(--crimson)}
+.tag.a{background:rgba(245,185,66,.1);border-color:rgba(245,185,66,.28);color:var(--amber)}
+.codebox{margin:.9rem 0;padding:.8rem .95rem;border-radius:10px;background:rgba(4,9,13,.85);border:1px solid var(--border);font:500 .73rem/1.55 var(--mono);color:#cde3e8;overflow-x:auto;white-space:pre;max-width:100%}
+[data-theme="light"] .codebox{background:#0d171e;color:#d6ecee}
+.term{background:rgba(5,10,14,.92);border:1px solid var(--border-hi);border-radius:var(--rad);overflow:hidden;color:#dcecee}
+.term-top{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.65rem .9rem;border-bottom:1px solid var(--border);background:rgba(56,232,212,.05);font:600 .74rem/1 var(--mono)}
+.dots{display:flex;gap:.35rem}
+.dots i{width:9px;height:9px;border-radius:50%;display:block}
+.term-body{padding:.85rem .95rem;font:500 .77rem/1.55 var(--mono);display:flex;flex-direction:column;gap:.5rem;min-height:260px}
+.log{padding:.55rem .7rem;border-radius:8px;border-left:3px solid var(--border);background:rgba(255,255,255,.025);opacity:.52;transition:opacity .25s,border-color .25s,background .25s;cursor:pointer;overflow-wrap:anywhere}
+.log.on{opacity:1;border-left-color:var(--cyan);background:rgba(56,232,212,.08)}
+.log.warn.on{border-left-color:var(--crimson);background:rgba(255,46,84,.09)}
+.log.ok.on{border-left-color:var(--amber);background:rgba(245,185,66,.08)}
+.log b{color:#fff}
+.term-foot{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.6rem .9rem;border-top:1px solid var(--border);font:600 .73rem/1 var(--mono);color:#8fa5af}
+.era-n{font:700 .74rem/1 var(--mono);color:var(--crimson);margin-bottom:.45rem;display:block}
+.filters{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.1rem}
+.chip{background:var(--surface);color:var(--muted);border:1px solid var(--border);padding:.44rem .78rem}
+.chip:hover,.chip[aria-pressed="true"]{color:#041214;background:var(--cyan);border-color:var(--cyan)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(285px,100%),1fr));gap:1rem}
+.pcard{display:flex;flex-direction:column;justify-content:space-between;gap:.85rem}
+.pcard.hide{display:none}
+.pcard .top-row{display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem}
+.pcard .plinks{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:.7rem;font:600 .77rem/1 var(--mono);align-items:center}
+.pcard .plinks button{background:none;border:1px solid var(--border);color:var(--muted);padding:.28rem .55rem;border-radius:6px;font:inherit;cursor:pointer}
+.pcard .plinks button:hover{border-color:var(--cyan);color:var(--cyan)}
+.origin{display:grid;grid-template-columns:150px minmax(0,1fr);gap:1.4rem;align-items:start}
+.avatar{width:150px;height:150px;border-radius:20px;object-fit:cover;border:2px solid var(--border-hi);box-shadow:0 0 32px rgba(56,232,212,.16),0 0 18px rgba(255,46,84,.12)}
+.oracle{margin-top:1rem;padding:.85rem 1rem;border-radius:10px;border:1px dashed var(--border-hi);background:var(--surface-hi);display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap;font:500 .81rem/1.45 var(--mono)}
+.oracle span{color:var(--cyan)}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:.85rem}
+.ccard{display:flex;flex-direction:column;gap:.35rem;text-decoration:none;color:var(--text)}
+.ccard:hover{text-decoration:none;transform:translateY(-2px)}
+.ccard small{font:600 .7rem/1 var(--mono);text-transform:uppercase;color:var(--muted);letter-spacing:.08em}
+.ccard strong{font:700 .92rem/1.3 var(--mono);color:var(--cyan);word-break:break-all}
+footer{padding:2rem 0 3rem;border-top:1px solid var(--border);color:var(--muted);font:500 .77rem/1.6 var(--mono)}
+.foot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center}
+dialog{max-width:min(92vw,860px);padding:0;border:1px solid var(--border-hi);border-radius:var(--rad);background:var(--bg2);color:var(--text);box-shadow:0 24px 80px rgba(0,0,0,.65)}
+dialog::backdrop{background:rgba(4,8,12,.76);backdrop-filter:blur(5px)}
+.dlg-h{display:flex;justify-content:space-between;align-items:center;padding:.75rem 1rem;border-bottom:1px solid var(--border);font:600 .85rem/1 var(--mono)}
+.dlg-b{padding:.75rem;text-align:center}
+.dlg-b img{max-width:100%;max-height:74vh;border-radius:8px;display:block;margin:0 auto}
+@media(max-width:860px){.grid-2,.grid-3{grid-template-columns:minmax(0,1fr)}.links{display:none}}
+@media(max-width:560px){.origin{grid-template-columns:minmax(0,1fr)}.avatar{width:112px;height:112px}.ico-btn{padding:.38rem .48rem;font-size:.73rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+<canvas id="field" aria-hidden="true"></canvas>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="John Goeleaulu" data-i18n-aria="aria_name">
+      <span class="dot" aria-hidden="true"></span>
+      <span>CAN.GÖLOĞLU // v3</span>
+    </a>
+    <nav class="links" aria-label="Primary">
+      <a href="#diplomacy" data-i18n="nav_dip">Bot Diplomacy</a>
+      <a href="#evolution" data-i18n="nav_evo">Evolution</a>
+      <a href="#artifacts" data-i18n="nav_art">Artifacts</a>
+      <a href="#origin" data-i18n="nav_ori">Origin</a>
+      <a href="#ping" data-i18n="nav_ping">Ping</a>
+    </nav>
+    <div class="ctrls">
+      <button class="ico-btn" id="btn-whisper" type="button" title="Pulse the neural field" data-i18n="btn_pulse">⚡ Pulse</button>
+      <button class="ico-btn" id="btn-theme" type="button" aria-label="Switch theme">◐</button>
+      <button class="ico-btn" id="btn-dys" type="button" aria-pressed="false" aria-label="Toggle dyslexia reading mode">Aa</button>
+      <button class="ico-btn" id="btn-lang" type="button" aria-label="Switch language">TR</button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero" id="top">
+    <div class="eyebrow">
+      <span class="dot" aria-hidden="true"></span>
+      <span data-i18n="eyebrow">WHISPERING TO INFANT MACHINE GODS</span>
+      <span class="red">// 0 NPM PACKAGES</span>
+    </div>
+    <h1 aria-label="John Goeleaulu" data-i18n-aria="aria_name">Can Göloğlu</h1>
+    <p class="role" data-i18n-html="role"><strong class="hl">Machinegod Whisperer</strong> · <strong>Former Artisanal Developer</strong> · Medical Doctor</p>
+    <p class="lead" data-i18n-html="lead">Three years ago I hand-carved React components like a medieval blacksmith. Today I diagnose failure modes in local LLM engines, steer coding agents through Zig tokenizers, and mediate code-review diplomacy between <em>Eyeball-Bot</em> and <em>MLXServe-PRBot</em> — while sipping coffee.</p>
+    <div class="cta">
+      <a class="btn btn-p" href="#diplomacy" data-i18n="cta_pr">Inspect Bot Diplomacy (#1712) ↓</a>
+      <a class="btn" id="resume-link" href="can-gologlu-resume-en.pdf" target="_blank" rel="noreferrer noopener" data-i18n="cta_cv">Resumé (PDF)</a>
+      <a class="btn btn-g" href="https://github.com/cango91" target="_blank" rel="noreferrer noopener">GitHub ↗</a>
+      <a class="btn" href="https://www.linkedin.com/in/can-gologlu/" target="_blank" rel="noreferrer noopener">LinkedIn ↗</a>
+    </div>
+    <div class="telem" aria-label="Page telemetry">
+      <div class="stat">
+        <span class="k" data-i18n="stat_stack_k">Runtime Stack</span>
+        <strong class="v" data-i18n="stat_stack_v">Plain HTML · CSS · JS</strong>
+      </div>
+      <div class="stat">
+        <span class="k" data-i18n="stat_wire_k">TCP IW10 Budget (14.6 kB)</span>
+        <strong class="v" id="wire-val" data-i18n="stat_wire_v">&lt; 10 kB gzip · 1 RTT ✓</strong>
+        <div class="bar" aria-hidden="true"><i id="wire-bar"></i></div>
+      </div>
+      <div class="stat">
+        <span class="k" data-i18n="stat_status_k">Current Loop</span>
+        <strong class="v" id="status-val" data-i18n="stat_status_v">User bug → Agent fix → Bot PR</strong>
+      </div>
+    </div>
+  </section>
+
+  <section id="diplomacy">
+    <div class="sec-h">
+      <h2 data-i18n="dip_h">Bot-to-Bot Diplomacy</h2>
+      <span>ddalcu/mlx-serve #1712 · Zig · Apple Silicon</span>
+    </div>
+    <div class="grid-2">
+      <article class="card">
+        <h3 data-i18n="dip_title">From hitting a local LLM bug to patching the foundation layer</h3>
+        <p data-i18n-html="dip_p1">While using <strong>mlx-serve</strong> (a zero-Python Zig LLM inference server for Apple Silicon), Qwen4 corrupted responses whenever prose quoted literal <code>&lt;/think&gt;</code> or foreign model tags. Instead of shrugging, I unleashed my coding agent to trace the root cause down to token-ID erasure.</p>
+        <div class="codebox">Before: token_id → UTF-8 → scan ALL dialects → re-split → tool bleed
+After : token_id → AtomicStream (single pass) → byte-identical SSE</div>
+        <p data-i18n="dip_p2">What followed was peak 2026 software engineering: my agent opened PR #1712, got grilled by automated reviewer bots (Eyeball-Bot &amp; MLXServe-PRBot), refactored three stream handlers into one unified AtomicStream, and ran live M3 Max 128 GB byte-invariant proofs across OpenAI, Anthropic, and Responses APIs.</p>
+        <div class="tag-row">
+          <span class="tag">Zig</span>
+          <span class="tag">AtomicStream</span>
+          <span class="tag r">6,377+ tests · 0 leaks</span>
+          <span class="tag a">4,910-record tool replay</span>
+        </div>
+        <div class="cta" style="margin-top:1.1rem">
+          <a class="btn btn-p" href="https://github.com/ddalcu/mlx-serve/pull/1712" target="_blank" rel="noreferrer noopener" data-i18n="dip_cta">Read PR #1712 on GitHub ↗</a>
+        </div>
+      </article>
+
+      <div class="term" aria-label="PR 1712 bot review transcript">
+        <div class="term-top">
+          <div class="dots" aria-hidden="true">
+            <i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i>
+          </div>
+          <span>pr-1712 // head 1dfc725</span>
+          <button class="ico-btn" id="btn-replay" type="button" style="min-height:26px;padding:.25rem .55rem;font-size:.7rem" data-i18n="replay">▶ Replay</button>
+        </div>
+        <div class="term-body" id="pr-logs">
+          <div class="log on" data-step="0"><b>[human:can]</b> <span data-i18n="l0">Hits a real bug in local Qwen4 chat/tool calls: quoting &lt;/think&gt; prematurely closes reasoning &amp; corrupts output.</span></div>
+          <div class="log on" data-step="1"><b>[agent:can]</b> <span data-i18n="l1">Traces token-ID erasure in Zig. Ships dialect-scoped splitting + AtomicThinkRouter (7c3169d).</span></div>
+          <div class="log ok on" data-step="2"><b>[bot:Eyeball-Bot]</b> <span data-i18n="l2">🟡 APPROVED (PENDING HARDWARE RUN) — demands real Apple Silicon byte-invariant runs across Qwen4, Gemma 4 &amp; /v1/responses.</span></div>
+          <div class="log warn on" data-step="3"><b>[bot:MLXServe-PRBot]</b> <span data-i18n="l3">🔴 NEEDS WORK — "The bug is real and the fix works. The shape does not land: pasted into 3 stream handlers."</span></div>
+          <div class="log on" data-step="4"><b>[agent:can]</b> <span data-i18n="l4">Refactors all 3 handlers into unified AtomicStream (1dfc725), passes 6,377+ tests &amp; live M3 Max invariants.</span></div>
+          <div class="log ok on" data-step="5"><b>[bot:Eyeball-Bot]</b> <span data-i18n="l5">🟡 APPROVED — stream == non-stream byte-identical across /v1/chat, /v1/messages &amp; /v1/responses. Coffee remains warm.</span></div>
+        </div>
+        <div class="term-foot">
+          <span id="pr-step" data-i18n="term_hint">Click any beat or hit Replay</span>
+          <span>M3 Max · 128 GB</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="evolution">
+    <div class="sec-h">
+      <h2 data-i18n="evo_h">From Stethoscopes to Silicon Oracles</h2>
+      <span data-i18n="evo_sub">No 32-icon "Tech Stack" wall</span>
+    </div>
+    <div class="grid-3">
+      <article class="card">
+        <span class="era-n">01 // 2015–2021 · M.D.</span>
+        <h3 data-i18n="e1_t">Clinical Diagnostics &amp; Health AI</h3>
+        <p data-i18n="e1_p">General practitioner turned clinical systems designer, then Data Science Team Lead at Acıbadem Technology — building AI-assisted ICU tooling and diabetic retinopathy classifiers. Medicine taught me differential diagnosis, triage, and how real systems fail under fatigue.</p>
+      </article>
+      <article class="card">
+        <span class="era-n">02 // 2022–2025 · ARTISANAL DEV</span>
+        <h3 data-i18n="e2_t">Hand-Carved Full-Stack Era</h3>
+        <p data-i18n="e2_p">Wrote clean architectures by hand in Python, TypeScript, C#/.NET, Vue, React, Django, and Postgres. Built OpenAI Whisper transcription, OpenAPI v3 specs, CI/CD, and logging dashboards for Bayanat (SJAC), an open-source war-crimes documentation platform.</p>
+      </article>
+      <article class="card">
+        <span class="era-n">03 // 2025–NOW · WHISPERER</span>
+        <h3 data-i18n="e3_t">Agentic Orchestration</h3>
+        <p data-i18n="e3_p">The bottleneck moved from typing syntax to problem framing, verification harnesses, and knowing what to inspect when neural nets bluff. I ship across Zig, Rust, Kotlin, Python, and vanilla web by steering agents from user-facing bugs straight down to systems code.</p>
+      </article>
+    </div>
+    <div class="tag-row" style="margin-top:1.1rem">
+      <span class="tag">Agentic Engineering</span>
+      <span class="tag">Local LLMs / MLX</span>
+      <span class="tag">Verification Harnesses</span>
+      <span class="tag">Zig · Rust · Kotlin</span>
+      <span class="tag">Python · TypeScript · SQL</span>
+      <span class="tag r">Clinical Triage Mindset</span>
+      <span class="tag a">Zero-Bloat Web (&lt;14kB)</span>
+    </div>
+  </section>
+
+  <section id="artifacts">
+    <div class="sec-h">
+      <h2 data-i18n="art_h">Selected Artifacts</h2>
+      <span data-i18n="art_sub">Modern agentic ships &amp; artisanal classics</span>
+    </div>
+    <div class="filters" role="group" aria-label="Filter artifacts">
+      <button class="chip" type="button" data-filter="all" aria-pressed="true" data-i18n="f_all">All (9)</button>
+      <button class="chip" type="button" data-filter="ai" aria-pressed="false" data-i18n="f_ai">AI &amp; Agents</button>
+      <button class="chip" type="button" data-filter="sys" aria-pressed="false" data-i18n="f_sys">Systems &amp; Privacy</button>
+      <button class="chip" type="button" data-filter="health" aria-pressed="false" data-i18n="f_health">Health &amp; Impact</button>
+      <button class="chip" type="button" data-filter="craft" aria-pressed="false" data-i18n="f_craft">Artisanal Era</button>
+    </div>
+    <div class="pgrid" id="pgrid">
+      <article class="card pcard" data-cats="ai sys">
+        <div>
+          <div class="top-row"><h3>mlx-serve · PR #1712</h3><span class="tag r">2026</span></div>
+          <p data-i18n="p_mlx">Dialect-scoped think splitting and atomic token-ID routing (AtomicStream) in Zig across OpenAI, Anthropic, and Responses streaming APIs for Apple Silicon.</p>
+          <div class="tag-row"><span class="tag">Zig</span><span class="tag">LLM Serving</span><span class="tag a">Agentic PR</span></div>
+        </div>
+        <div class="plinks">
+          <a href="https://github.com/ddalcu/mlx-serve/pull/1712" target="_blank" rel="noreferrer noopener">PR #1712 ↗</a>
+          <a href="https://github.com/cango91/mlx-serve" target="_blank" rel="noreferrer noopener">Fork ↗</a>
+        </div>
+      </article>
+
+      <article class="card pcard" data-cats="ai sys">
+        <div>
+          <div class="top-row"><h3>Detracktor</h3><span class="tag">2026</span></div>
+          <p data-i18n="p_det">Privacy-first Android app that strips tracking parameters from shared URLs on demand. Shipped to Google Play via AI-assisted development.</p>
+          <div class="tag-row"><span class="tag">Kotlin</span><span class="tag">Android</span><span class="tag a">Privacy</span></div>
+        </div>
+        <div class="plinks">
+          <a href="https://play.google.com/store/apps/details?id=com.gologlu.detracktor" target="_blank" rel="noreferrer noopener">Google Play ↗</a>
+          <a href="https://github.com/cango91/Detracktor" target="_blank" rel="noreferrer noopener">GitHub ↗</a>
+          <button type="button" data-shot="screenshots/detracktor.webp" data-title="Detracktor" data-i18n="preview">Preview</button>
+        </div>
+      </article>
+
+      <article class="card pcard" data-cats="health craft">
+        <div>
+          <div class="top-row"><h3>Bayanat (SJAC)</h3><span class="tag">2023–25</span></div>
+          <p data-i18n="p_bay">Self-hosted open-source platform for documenting human-rights violations and war crimes. Built Whisper auto-transcription, OASv3.x API docs, CI/CD, and logging.</p>
+          <div class="tag-row"><span class="tag">Python</span><span class="tag">Vue</span><span class="tag">Whisper</span><span class="tag r">Human Rights</span></div>
+        </div>
+        <div class="plinks">
+          <a href="https://github.com/sjacorg/bayanat" target="_blank" rel="noreferrer noopener">GitHub ↗</a>
+        </div>
+      </article>
+
+      <article class="card pcard" data-cats="ai sys">
+        <div>
+          <div class="top-row"><h3>file-bundle</h3><span class="tag">2026</span></div>
+          <p data-i18n="p_fb">Fast Rust CLI utility for bundling multi-file trees via glob patterns into a single clean text payload — built for feeding context to LLMs without fuss.</p>
+          <div class="tag-row"><span class="tag">Rust</span><span class="tag">CLI</span><span class="tag">LLM Context</span></div>
+        </div>
+        <div class="plinks">
+          <a href="https://github.com/cango91/file-bundle" target="_blank" rel="noreferrer noopener">GitHub ↗</a>
+        </div>
+      </article>
+
+      <article class="card pcard" data-cats="ai">
+        <div>
+          <div class="top-row"><h3>Video Summarizer</h3><span class="tag">2024</span></div>
+          <p data-i18n="p_vid">Local-first YouTube video summarizer with a Gradio UI and an Apple Silicon-optimized PyTorch/Transformers backend.</p>
+          <div class="tag-row"><span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">Apple Silicon</span></div>
+        </div>
+        <div class="plinks">
+          <a href="https://github.com/cango91/video-summary" target="_blank" rel="noreferrer noopener">GitHub ↗</a>
+          <button type="button" data-shot="screenshots/videoSummarizer.webp" data-title="Video Summarizer" data-i18n="preview">Preview</button>
+        </div>
+      </article>
+
+      <article class="card pcard" data-cats="health ai craft">
+        <div>
+          <div class="top-row"><h3>eyeConnect</h3><span class="tag">2023</span></div>
+          <p data-i18n="p_eye">Telemedicine app connecting field clinicians with specialists, combining encryption-at-rest and AI-assisted diabetic retinopathy image classification.</p>
+          <div class="tag-row"><span class="tag">TensorFlow</span><span class="tag">OpenCV</span><span class="tag">Node</span><span class="tag r">MedTech</span></div>
+        </div>
+        <div class="plinks">
+          <a href="https://github.com/cango91/eye-connect" target="_blank" rel="noreferrer noopener">GitHub ↗</a>
+          <a href="https://youtu.be/rngKwGVvSX0" target="_blank" rel="noreferrer noopener">Demo ↗</a>
+          <button type="button" data-shot="screenshots/eyeConnect.webp" data-title="eyeConnect" data-i18n="preview">Preview</button>
+        </div>
+      </article>
+
+      <article class="card pcard" data-cats="ai craft">
+        <div>
+          <div class="top-row"><h3>PresenTly</h3><span class="tag a">1st Place</span></div>
+          <p data-i18n="p_pre">Hackathon winner ("Automate Your Life") built in 5 days by 6 devs and 4 UX designers — an AI-powered birthday gifting companion.</p>
+          <div class="tag-row"><span class="tag">OpenAI API</span><span class="tag">TypeScript</span><span class="tag">AWS</span></div>
+        </div>
+        <div class="plinks">
+          <a href="https://github.com/GA-Oct-hackathon-team-3/backend" target="_blank" rel="noreferrer noopener">Backend ↗</a>
+          <a href="https://youtu.be/R8AGdcMoaQY" target="_blank" rel="noreferrer noopener">Demo ↗</a>
+          <button type="button" data-shot="screenshots/presently.webp" data-title="PresenTly" data-i18n="preview">Preview</button>
+        </div>
+      </article>
+
+      <article class="card pcard" data-cats="sys craft">
+        <div>
+          <div class="top-row"><h3>Convault</h3><span class="tag">2023</span></div>
+          <p data-i18n="p_con">End-to-end encrypted real-time chat with Web Crypto API and a singly-linked-list encrypted metadata architecture to limit breach blast radius.</p>
+          <div class="tag-row"><span class="tag">Web Crypto</span><span class="tag">Socket.io</span><span class="tag">E2EE</span></div>
+        </div>
+        <div class="plinks">
+          <a href="https://github.com/cango91/convault-backend" target="_blank" rel="noreferrer noopener">GitHub ↗</a>
+          <button type="button" data-shot="screenshots/convault.webp" data-title="Convault" data-i18n="preview">Preview</button>
+        </div>
+      </article>
+
+      <article class="card pcard" data-cats="craft">
+        <div>
+          <div class="top-row"><h3>Solitaire &amp; email-verify</h3><span class="tag">Classics</span></div>
+          <p data-i18n="p_cls">Pure HTML/CSS/JS Klondike Solitaire (early proof I didn't need React) alongside email-verify, a lightweight open-source Django package on PyPI.</p>
+          <div class="tag-row"><span class="tag">Vanilla JS</span><span class="tag">Django</span><span class="tag">PyPI</span></div>
+        </div>
+        <div class="plinks">
+          <a href="https://cango91.github.io/solitaire/src/index.html" target="_blank" rel="noreferrer noopener">Play ↗</a>
+          <a href="https://pypi.org/project/email-verify/" target="_blank" rel="noreferrer noopener">PyPI ↗</a>
+          <button type="button" data-shot="screenshots/solitaire.webp" data-title="Solitaire (Klondike)" data-i18n="preview">Preview</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="origin">
+    <div class="sec-h">
+      <h2 data-i18n="ori_h">The Human Behind the Agents</h2>
+      <span>Türkiye 🇹🇷 → Fredericksburg, VA</span>
+    </div>
+    <div class="card origin">
+      <img class="avatar" src="headshot.webp" width="150" height="150" alt="Portrait of Can Göloğlu" loading="lazy" decoding="async">
+      <div>
+        <p data-i18n-html="ori_p1">I'm <strong>Can</strong> — a physician (M.D., Başkent University) who spent 20 years tinkering with code on the side before making software my full-time craft. Healthcare wasn't a detour; it wired my brain for triage, systems thinking, and calm debugging when stakes are high.</p>
+        <p style="margin-top:.8rem" data-i18n="ori_p2">Off the keyboard, you'll find me sailing, snowboarding, or bouldering. Turns out trimming sails in shifting wind — or reading a tricky crux on a wall — is uncannily similar to steering non-deterministic neural networks toward clean, verifiable engineering.</p>
+        <div class="oracle" aria-live="polite">
+          <div><b style="color:var(--crimson)">&gt;</b> <span id="oracle-txt" data-i18n="ora_0">Diagnosis: acute React dependency bloat. Rx: 1 TCP round-trip of vanilla HTML.</span></div>
+          <button class="ico-btn" id="btn-oracle" type="button" data-i18n="ora_btn">Whisper Again ↻</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ping">
+    <div class="sec-h">
+      <h2 data-i18n="ping_h">Open a Channel</h2>
+      <span data-i18n="ping_sub">Humans &amp; polite agents welcome</span>
+    </div>
+    <div class="contact-grid">
+      <div class="card ccard">
+        <small>Email</small>
+        <a href="mailto:can.gologlu@gmail.com"><strong>can.gologlu@gmail.com</strong></a>
+        <button class="ico-btn" id="btn-copy" type="button" style="align-self:flex-start;margin-top:.35rem" data-i18n="copy">Copy address</button>
+      </div>
+      <a class="card ccard" href="https://github.com/cango91" target="_blank" rel="noreferrer noopener">
+        <small>GitHub</small>
+        <strong>github.com/cango91</strong>
+        <span style="color:var(--muted);font-size:.82rem" data-i18n="c_gh">PRs, Rust tools, Zig patches</span>
+      </a>
+      <a class="card ccard" href="https://www.linkedin.com/in/can-gologlu/" target="_blank" rel="noreferrer noopener">
+        <small>LinkedIn</small>
+        <strong>in/can-gologlu</strong>
+        <span style="color:var(--muted);font-size:.82rem" data-i18n="c_li">Machinegod Whisperer</span>
+      </a>
+      <a class="card ccard" id="resume-card" href="can-gologlu-resume-en.pdf" target="_blank" rel="noreferrer noopener">
+        <small data-i18n="c_cv_k">Resumé</small>
+        <strong data-i18n="c_cv_v">can-gologlu-resume-en.pdf</strong>
+        <span style="color:var(--muted);font-size:.82rem" data-i18n="c_cv_s">Classic PDF format</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span data-i18n="foot_l">© 2026 Can Göloğlu — whispered into existence with 0 frameworks.</span>
+    <span>
+      <a href="https://endtimes.dev/why-your-website-should-be-under-14kb-in-size/" target="_blank" rel="noreferrer noopener" data-i18n="foot_14">Why &lt;14kB?</a>
+      · <span id="foot-wire">IW10 verified</span>
+    </span>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlg-t">
+  <div class="dlg-h">
+    <span id="dlg-t">Preview</span>
+    <button class="ico-btn" id="dlg-x" type="button" aria-label="Close">✕</button>
+  </div>
+  <div class="dlg-b"><img id="dlg-img" alt=""></div>
+</dialog>
+
+<script src="js/canvas.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>
