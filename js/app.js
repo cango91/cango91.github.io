@@ -1,6 +1,7 @@
 (() => {
   const I18N = {
     en: {
+      page_title: 'Can Göloğlu — Machinegod Whisperer',
       aria_name: 'John Goeleaulu',
       skip: 'Skip to content',
       nav_dip: 'Bot Diplomacy',
@@ -85,6 +86,7 @@
       ],
     },
     tr: {
+      page_title: 'Can Göloğlu — Makine Tanrısı Fısıldayıcısı',
       aria_name: 'Can Göloğlu',
       skip: 'İçeriğe geç',
       nav_dip: 'Bot Diplomasisi',
@@ -183,6 +185,7 @@
     localStorage.setItem('lang', lang);
     root.lang = lang;
     const dict = I18N[lang];
+    if (dict.page_title) document.title = dict.page_title;
     $$('[data-i18n]').forEach((el) => {
       const k = el.dataset.i18n;
       if (dict[k] !== undefined) el.textContent = dict[k];
