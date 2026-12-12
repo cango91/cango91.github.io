@@ -11,7 +11,7 @@
       btn_pulse: '⚡ Pulse',
       eyebrow: 'WHISPERING TO INFANT MACHINE GODS',
       role: '<strong class="hl">Machinegod Whisperer</strong> · <strong>Former Artisanal Developer</strong> · Medical Doctor',
-      lead: 'Three years ago I wrote React components by hand like some kind of medieval blacksmith. Now I debug local LLM engines in Zig and watch my coding agent negotiate pull requests with <em>Eyeball-Bot</em> and <em>MLXServe-PRBot</em>, while I mostly drink coffee and supervise the argument.',
+      lead: '{ago} I wrote React components by hand like some kind of medieval blacksmith. Now I debug local LLM engines in Zig and watch my coding agent negotiate pull requests with <em>Eyeball-Bot</em> and <em>MLXServe-PRBot</em>, while I mostly drink coffee and supervise the argument.',
       cta_pr: 'See the bot argument (#1712) ↓',
       cta_cv: 'Resumé (PDF)',
       stat_stack_k: 'Runtime Stack',
@@ -73,7 +73,7 @@
       c_cv_k: 'Resumé',
       c_cv_v: 'can-gologlu-resume-en.pdf',
       c_cv_s: 'Classic PDF format',
-      foot_l: '© 2026 Can Göloğlu · 0 frameworks · built with Gemini & OpenCode.',
+      foot_l: '© {year} Can Göloğlu · 0 frameworks · built with Gemini & OpenCode.',
       foot_14: 'Why <14kB?',
       aria_nav: 'Primary navigation',
       aria_pulse: 'Pulse the neural field',
@@ -116,7 +116,7 @@
       btn_pulse: '⚡ Nabız',
       eyebrow: 'BEBEK MAKİNE TANRILARINA FISILDAYAN',
       role: '<strong class="hl">Makine Tanrısı Fısıldayıcısı</strong> · <strong>Eski Zanaatkâr Geliştirici</strong> · Tıp Doktoru',
-      lead: 'Üç yıl önce React bileşenlerini bir ortaçağ demircisi gibi tek tek elle yazıyordum. Şimdi Zig ile yerel LLM motorlarını ayıklıyorum; kodlama ajanım <em>Eyeball-Bot</em> ve <em>MLXServe-PRBot</em> ile PR pazarlığı yaparken ben de kahvemi içip tartışmayı izliyorum.',
+      lead: '{ago} React bileşenlerini bir ortaçağ demircisi gibi tek tek elle yazıyordum. Şimdi Zig ile yerel LLM motorlarını ayıklıyorum; kodlama ajanım <em>Eyeball-Bot</em> ve <em>MLXServe-PRBot</em> ile PR pazarlığı yaparken ben de kahvemi içip tartışmayı izliyorum.',
       cta_pr: 'Botların PR kavgasını gör (#1712) ↓',
       cta_cv: 'Özgeçmiş (PDF)',
       stat_stack_k: 'Çalışma Yığını',
@@ -178,7 +178,7 @@
       c_cv_k: 'Özgeçmiş',
       c_cv_v: 'can-gologlu-resume-tr.pdf',
       c_cv_s: 'Klasik PDF formatı',
-      foot_l: '© 2026 Can Göloğlu · 0 framework · Gemini & OpenCode ile yapıldı.',
+      foot_l: '© {year} Can Göloğlu · 0 framework · Gemini & OpenCode ile yapıldı.',
       foot_14: 'Neden <14kB?',
       aria_nav: 'Ana gezinme',
       aria_pulse: 'Sinir ağı alanını titreştir',
@@ -268,6 +268,28 @@
     });
   }
 
+  const NOW_YEAR = Math.max(2026, new Date().getFullYear());
+  function yearsAgoPhrase(l, year = NOW_YEAR) {
+    const n = Math.max(3, year - 2023);
+    if (l === 'tr') {
+      const w = { 3: 'Üç', 4: 'Dört', 5: 'Beş', 6: 'Altı', 7: 'Yedi', 8: 'Sekiz', 9: 'Dokuz' };
+      if (w[n]) return `${w[n]} yıl önce`;
+      if (n === 10) return 'Bir dekat evvel';
+      if (n < 20) return 'Bir dekattan evvel';
+      if (n < 30) return 'İki dekattan evvel';
+      return "Ta antik 2020'lerde";
+    }
+    const w = { 3: 'Three', 4: 'Four', 5: 'Five', 6: 'Six', 7: 'Seven', 8: 'Eight', 9: 'Nine' };
+    if (w[n]) return `${w[n]} years ago`;
+    if (n === 10) return 'A decade ago';
+    if (n < 20) return 'Over a decade ago';
+    if (n < 30) return 'Over two decades ago';
+    return 'Back in the ancient 2020s';
+  }
+  function fmtDynamic(str, l) {
+    return str.replace('{ago}', yearsAgoPhrase(l)).replace('{year}', String(NOW_YEAR));
+  }
+
   function applyLang(next) {
     lang = next;
     localStorage.setItem('lang', lang);
@@ -276,11 +298,11 @@
     if (dict.page_title) document.title = dict.page_title;
     $$('[data-i18n]').forEach((el) => {
       const k = el.dataset.i18n;
-      if (dict[k] !== undefined) el.textContent = dict[k];
+      if (dict[k] !== undefined) el.textContent = fmtDynamic(dict[k], lang);
     });
     $$('[data-i18n-html]').forEach((el) => {
       const k = el.dataset.i18nHtml;
-      if (dict[k] !== undefined) el.innerHTML = dict[k];
+      if (dict[k] !== undefined) el.innerHTML = fmtDynamic(dict[k], lang);
     });
     $$('[data-i18n-aria]').forEach((el) => {
       const k = el.dataset.i18nAria;
