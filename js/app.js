@@ -76,6 +76,27 @@
       c_cv_s: 'Classic PDF format',
       foot_l: '© 2026 Can Göloğlu · 0 frameworks · built with Gemini & OpenCode.',
       foot_14: 'Why <14kB?',
+      aria_nav: 'Primary navigation',
+      aria_pulse: 'Pulse the neural field',
+      aria_theme_light: 'Switch to light theme',
+      aria_theme_dark: 'Switch to dark theme',
+      aria_dys_on: 'Enable dyslexia reading mode (OpenDyslexic font)',
+      aria_dys_off: 'Disable dyslexia reading mode',
+      aria_lang: 'Türkçeye geç (Switch language to Turkish)',
+      aria_telem: 'Page telemetry',
+      aria_term: 'PR 1712 bot review transcript',
+      aria_filters: 'Filter projects',
+      aria_close: 'Close preview',
+      alt_avatar: 'Portrait of Can Göloğlu',
+      sr_preview: 'Preview {t} screenshot',
+      sr_shot_alt: '{t} screenshot',
+      sr_filtered: 'Showing {n} projects in {c}.',
+      sr_copied: 'Email address copied to clipboard.',
+      sr_dys_on: 'Dyslexia reading mode enabled with OpenDyslexic font.',
+      sr_dys_off: 'Dyslexia reading mode disabled.',
+      sr_theme_light: 'Switched to light theme.',
+      sr_theme_dark: 'Switched to dark theme.',
+      sr_beat: 'Beat {i} of {n} selected.',
       oracles: [
         'Diagnosis: acute React dependency bloat. Rx: 1 TCP round-trip of vanilla HTML.',
         'Eyeball-Bot approved pending M3 Max sacrifice. All 6,377 tests survived.',
@@ -161,6 +182,27 @@
       c_cv_s: 'Klasik PDF formatı',
       foot_l: '© 2026 Can Göloğlu · 0 framework · Gemini & OpenCode ile yapıldı.',
       foot_14: 'Neden <14kB?',
+      aria_nav: 'Ana gezinme',
+      aria_pulse: 'Sinir ağı alanını titreştir',
+      aria_theme_light: 'Açık temaya geç',
+      aria_theme_dark: 'Koyu temaya geç',
+      aria_dys_on: 'Disleksi okuma modunu aç (OpenDyslexic yazı tipi)',
+      aria_dys_off: 'Disleksi okuma modunu kapat',
+      aria_lang: 'Switch language to English (İngilizceye geç)',
+      aria_telem: 'Sayfa telemetrisi',
+      aria_term: 'PR 1712 bot inceleme kaydı',
+      aria_filters: 'Projeleri filtrele',
+      aria_close: 'Önizlemeyi kapat',
+      alt_avatar: 'Can Göloğlu portresi',
+      sr_preview: '{t} ekran görüntüsünü önizle',
+      sr_shot_alt: '{t} ekran görüntüsü',
+      sr_filtered: '{c} kategorisinde {n} proje gösteriliyor.',
+      sr_copied: 'E-posta adresi panoya kopyalandı.',
+      sr_dys_on: 'Disleksi okuma modu OpenDyslexic yazı tipiyle açıldı.',
+      sr_dys_off: 'Disleksi okuma modu kapatıldı.',
+      sr_theme_light: 'Açık temaya geçildi.',
+      sr_theme_dark: 'Koyu temaya geçildi.',
+      sr_beat: '{n} adımdan {i}. seçildi.',
       oracles: [
         'Tanı: akut React bağımlılık şişkinliği. Reçete: 1 TCP turunda saf HTML.',
         'Eyeball-Bot M3 Max kurbanı sonrası onayladı. 6.377 testin tamamı sağ çıktı.',
@@ -179,6 +221,54 @@
   let lang = localStorage.getItem('lang') || (navigator.language?.toLowerCase().startsWith('tr') ? 'tr' : 'en');
   if (!I18N[lang]) lang = 'en';
   let oracleIdx = 0;
+  let dysFontLoaded = false;
+  const srStatus = $('#sr-status');
+
+  function announce(msg) {
+    if (!srStatus || !msg) return;
+    srStatus.textContent = '';
+    requestAnimationFrame(() => { srStatus.textContent = msg; });
+  }
+
+  function loadDyslexiaFont() {
+    if (dysFontLoaded) return;
+    dysFontLoaded = true;
+    ['400', '700'].forEach((w) => {
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = `https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic@5/${w}.css`;
+      document.head.appendChild(link);
+    });
+  }
+
+  function syncControlLabels() {
+    const dict = I18N[lang];
+    const isLight = root.dataset.theme === 'light';
+    const isDys = root.dataset.dyslexia === '1';
+    const btnTheme = $('#btn-theme');
+    if (btnTheme) {
+      const lbl = isLight ? dict.aria_theme_dark : dict.aria_theme_light;
+      btnTheme.setAttribute('aria-label', lbl);
+      btnTheme.title = lbl;
+    }
+    const btnDys = $('#btn-dys');
+    if (btnDys) {
+      const lbl = isDys ? dict.aria_dys_off : dict.aria_dys_on;
+      btnDys.setAttribute('aria-label', lbl);
+      btnDys.title = lbl;
+    }
+    const btnLang = $('#btn-lang');
+    if (btnLang) {
+      btnLang.setAttribute('aria-label', dict.aria_lang);
+      btnLang.title = dict.aria_lang;
+    }
+    const btnPulse = $('#btn-whisper');
+    if (btnPulse) btnPulse.title = dict.aria_pulse;
+    $$('[data-shot]').forEach((btn) => {
+      const t = btn.dataset.title || dict.preview;
+      btn.setAttribute('aria-label', dict.sr_preview.replace('{t}', t));
+    });
+  }
 
   function applyLang(next) {
     lang = next;
@@ -198,6 +288,10 @@
       const k = el.dataset.i18nAria;
       if (dict[k] !== undefined) el.setAttribute('aria-label', dict[k]);
     });
+    $$('[data-i18n-alt]').forEach((el) => {
+      const k = el.dataset.i18nAlt;
+      if (dict[k] !== undefined) el.setAttribute('alt', dict[k]);
+    });
     const pdf = `can-gologlu-resume-${lang}.pdf`;
     $('#resume-link')?.setAttribute('href', pdf);
     $('#resume-card')?.setAttribute('href', pdf);
@@ -205,33 +299,39 @@
     if (btnLang) btnLang.textContent = lang === 'en' ? 'TR' : 'EN';
     const ora = $('#oracle-txt');
     if (ora) ora.textContent = dict.oracles[oracleIdx % dict.oracles.length];
+    syncControlLabels();
     updateWireStats();
   }
 
   // Theme & dyslexia controls
   const savedTheme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-  function applyTheme(t) {
+  function applyTheme(t, notify = false) {
     root.dataset.theme = t;
     localStorage.setItem('theme', t);
     const meta = $('meta[name="theme-color"]');
     if (meta) meta.content = t === 'light' ? '#f2f6f7' : '#070b0e';
     const btn = $('#btn-theme');
     if (btn) btn.textContent = t === 'light' ? '☾' : '◐';
+    syncControlLabels();
+    if (notify) announce(t === 'light' ? I18N[lang].sr_theme_light : I18N[lang].sr_theme_dark);
     window.dispatchEvent(new Event('themechange'));
   }
 
-  function applyDyslexia(on) {
+  function applyDyslexia(on, notify = false) {
     root.dataset.dyslexia = on ? '1' : '0';
     localStorage.setItem('dyslexia', on ? '1' : '0');
     $('#btn-dys')?.setAttribute('aria-pressed', String(on));
+    if (on) loadDyslexiaFont();
+    syncControlLabels();
+    if (notify) announce(on ? I18N[lang].sr_dys_on : I18N[lang].sr_dys_off);
     window.dispatchEvent(new Event('themechange'));
   }
 
   applyTheme(savedTheme);
   applyDyslexia(localStorage.getItem('dyslexia') === '1');
 
-  $('#btn-theme')?.addEventListener('click', () => applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
-  $('#btn-dys')?.addEventListener('click', () => applyDyslexia(root.dataset.dyslexia !== '1'));
+  $('#btn-theme')?.addEventListener('click', () => applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true));
+  $('#btn-dys')?.addEventListener('click', () => applyDyslexia(root.dataset.dyslexia !== '1', true));
   $('#btn-lang')?.addEventListener('click', () => applyLang(lang === 'en' ? 'tr' : 'en'));
   $('#btn-whisper')?.addEventListener('click', () => {
     window.__pulseField?.(window.innerWidth * (0.25 + Math.random() * 0.5), window.innerHeight * (0.2 + Math.random() * 0.4));
@@ -271,7 +371,11 @@
   let timer = 0;
 
   function setStep(idx) {
-    logs.forEach((el, i) => el.classList.toggle('on', i <= idx));
+    logs.forEach((el, i) => {
+      el.classList.toggle('on', i <= idx);
+      if (i === idx) el.setAttribute('aria-current', 'step');
+      else el.removeAttribute('aria-current');
+    });
     if (prStep) prStep.textContent = `${lang === 'tr' ? 'Adım' : 'Beat'} ${idx + 1} / ${logs.length}`;
     if (idx === 3 || idx === 5) {
       const r = $('#pr-logs')?.getBoundingClientRect();
@@ -290,12 +394,16 @@
   logs.forEach((el, i) => el.addEventListener('click', () => {
     stopReplay();
     setStep(i);
+    announce(I18N[lang].sr_beat.replace('{i}', String(i + 1)).replace('{n}', String(logs.length)));
   }));
 
   btnReplay?.addEventListener('click', () => {
     if (timer) {
       stopReplay();
-      logs.forEach((el) => el.classList.add('on'));
+      logs.forEach((el) => {
+        el.classList.add('on');
+        el.removeAttribute('aria-current');
+      });
       return;
     }
     let idx = 0;
@@ -317,11 +425,15 @@
   chips.forEach((chip) => {
     chip.addEventListener('click', () => {
       const f = chip.dataset.filter;
+      let shown = 0;
       chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
       cards.forEach((card) => {
         const cats = (card.dataset.cats || '').split(' ');
-        card.classList.toggle('hide', f !== 'all' && !cats.includes(f));
+        const hide = f !== 'all' && !cats.includes(f);
+        card.classList.toggle('hide', hide);
+        if (!hide) shown++;
       });
+      announce(I18N[lang].sr_filtered.replace('{n}', String(shown)).replace('{c}', chip.textContent.trim()));
     });
   });
 
@@ -329,11 +441,14 @@
   const dlg = $('#dlg');
   const dlgImg = $('#dlg-img');
   const dlgT = $('#dlg-t');
+  let lastShotTrigger = null;
   $$('[data-shot]').forEach((btn) => {
     btn.addEventListener('click', () => {
       if (!dlg || !dlgImg) return;
-      dlgT.textContent = btn.dataset.title || 'Preview';
-      dlgImg.alt = `${btn.dataset.title || 'Project'} screenshot`;
+      lastShotTrigger = btn;
+      const t = btn.dataset.title || I18N[lang].preview;
+      dlgT.textContent = t;
+      dlgImg.alt = I18N[lang].sr_shot_alt.replace('{t}', t);
       dlgImg.src = btn.dataset.shot;
       dlg.showModal();
     });
@@ -341,6 +456,10 @@
   $('#dlg-x')?.addEventListener('click', () => dlg?.close());
   dlg?.addEventListener('click', (e) => {
     if (e.target === dlg) dlg.close();
+  });
+  dlg?.addEventListener('close', () => {
+    lastShotTrigger?.focus();
+    lastShotTrigger = null;
   });
 
   // Whisper oracle
@@ -359,6 +478,7 @@
     try {
       await navigator.clipboard.writeText('can@xn--glolu-jua30a.com');
       btn.textContent = I18N[lang].copied;
+      announce(I18N[lang].sr_copied);
       setTimeout(() => { btn.textContent = I18N[lang].copy; }, 1800);
     } catch {
       location.href = 'mailto:can@xn--glolu-jua30a.com';
