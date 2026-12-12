@@ -2,7 +2,6 @@
   const I18N = {
     en: {
       page_title: 'Can Göloğlu | Machinegod Whisperer',
-      aria_name: 'John Goeleaulu',
       skip: 'Skip to content',
       nav_dip: 'Bot Diplomacy',
       nav_evo: 'Evolution',
@@ -18,7 +17,7 @@
       stat_stack_k: 'Runtime Stack',
       stat_stack_v: 'Plain HTML · CSS · JS',
       stat_wire_k: 'TCP IW10 Budget (14.6 kB)',
-      stat_wire_v: '< 10 kB gzip · 1 RTT ✓',
+      stat_wire_v: '< 14 kB gzip · 1 RTT ✓',
       stat_status_k: 'Current Loop',
       stat_status_v: 'Find bug → Deploy agent → Watch bots argue',
       dip_h: 'Bot-to-Bot Diplomacy',
@@ -108,7 +107,6 @@
     },
     tr: {
       page_title: 'Can Göloğlu | Makine Tanrısı Fısıldayıcısı',
-      aria_name: 'Can Göloğlu',
       skip: 'İçeriğe geç',
       nav_dip: 'Bot Diplomasisi',
       nav_evo: 'Evrim',
@@ -124,7 +122,7 @@
       stat_stack_k: 'Çalışma Yığını',
       stat_stack_v: 'Saf HTML · CSS · JS',
       stat_wire_k: 'TCP IW10 Bütçesi (14.6 kB)',
-      stat_wire_v: '< 10 kB gzip · 1 RTT ✓',
+      stat_wire_v: '< 14 kB gzip · 1 RTT ✓',
       stat_status_k: 'Güncel Döngü',
       stat_status_v: 'Hata bul → Ajanı sal → Bot kavgası izle',
       dip_h: 'Botlar Arası Diplomasi',
@@ -357,9 +355,9 @@
       if (footWire) footWire.textContent = `HTML wire: ${kb} kB (${pct}% of IW10)`;
     } else if (xfer > 0) {
       const rawKb = (xfer / 1024).toFixed(1);
-      if (wireVal) wireVal.textContent = `~9.8 kB gzip · 1 RTT ✓${ms}`;
-      if (wireBar) wireBar.style.width = '68%';
-      if (footWire) footWire.textContent = `~9.8 kB gzip (${rawKb} kB raw dev)`;
+      if (wireVal) wireVal.textContent = `~11.2 kB gzip · 1 RTT ✓${ms}`;
+      if (wireBar) wireBar.style.width = '77%';
+      if (footWire) footWire.textContent = `~11.2 kB gzip (${rawKb} kB raw dev)`;
     }
   }
   window.addEventListener('load', () => setTimeout(updateWireStats, 80));

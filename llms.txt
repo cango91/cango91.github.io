@@ -5,11 +5,11 @@
 ## Identity & Contact
 
 - Name: Can Göloğlu (ASCII: Can Gologlu, handle: cango91)
-- Pronunciation hint (English): "John Goeleaulu"
+- Pronunciation hint (English): roughly "Jahn Gyoh-loh-loo"
 - Location: Türkiye (remote worldwide)
 - Languages: English, Turkish
 - Website: https://can.xn--glolu-jua30a.com/ (can.göloğlu.com)
-- Email: can@xn--glolu-jua30a.com
+- Email: can@göloğlu.com (punycode: can@xn--glolu-jua30a.com)
 - GitHub: https://github.com/cango91
 - LinkedIn: https://www.linkedin.com/in/can-gologlu/
 - Resumé (EN, PDF): https://can.xn--glolu-jua30a.com/can-gologlu-resume-en.pdf
