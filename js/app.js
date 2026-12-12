@@ -52,7 +52,7 @@
       f_craft: 'Artisanal Era',
       preview: 'Preview',
       p_mlx: 'Dialect-scoped think splitting and atomic token-ID routing (AtomicStream) in Zig across OpenAI, Anthropic, and Responses streaming APIs for Apple Silicon.',
-      p_det: 'Android app that strips tracking junk off URLs before you share them, because nobody needs a 400-character link to read a recipe. Shipped to Google Play with AI-assisted coding.',
+      p_det: 'Android app that strips tracking junk off URLs before you share them, because nobody needs a 400-character link to view a video of talking cats. Shipped to Google Play with AI-assisted coding.',
       p_bay: 'Self-hosted open-source platform for documenting human-rights violations and war crimes. I built OpenAI Whisper auto-transcription, OASv3.x API docs, CI/CD, and logging dashboards.',
       p_fb: "Fast Rust CLI that globs a directory tree into one text payload so you can dump a repo's context into an LLM without twenty copy-pastes.",
       p_vid: 'Local YouTube video summarizer with a Gradio UI and an Apple Silicon PyTorch/Transformers backend, for when a 40-minute video really should have been three bullet points.',
