@@ -203,7 +203,7 @@
       sr_beat: '{n} adımdan {i}. seçildi.',
       oracles: [
         'Tanı: akut React bağımlılık şişkinliği. Reçete: 1 TCP turunda saf HTML.',
-        'Eyeball-Bot M3 Max kurbanı sonrası onayladı. 6.377 testin tamamı sağ çıktı.',
+        'Eyeball-Bot kurban olarak M3 Max istedi, ayinden sonra PR\'ı onayladı. 6.377 testin tamamı sağ çıktı.',
         'Bu portföy render edilirken hiçbir node_modules klasörü zarar görmedi.',
         'Eski zanaatkâr div hizalayıcısı, şimdi 35B parametreli düşünceleri denetliyor.',
         'Taslak LinkedIn gönderisi silindi: "Bouldering minderine düşmek bana tokenizer\'lar hakkında ne öğretti?"',
