@@ -1,6 +1,11 @@
 # Local-only tooling (sync, budget check, resumé build) — not part of the public site
-scripts/
+scripts/*
 resumes/
+
+# Track the portable scripts; sync-pages.sh and resumes/ stay local
+!scripts/check-budget.sh
+!scripts/minify-site.py
+!scripts/build-notes.py
 
 # Misc
 node_modules/
